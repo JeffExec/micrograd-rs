@@ -1,0 +1,29 @@
+[package]
+name = "micrograd_rs"
+version = "0.1.0"
+edition = "2021"
+description = "A neural network library from scratch in Rust - no external ML dependencies"
+license = "MIT"
+
+[dependencies]
+# Only std - no external ML libraries!
+
+[dev-dependencies]
+# For benchmarking only
+
+[[example]]
+name = "mnist"
+path = "examples/mnist.rs"
+
+[[example]]
+name = "xor"
+path = "examples/xor.rs"
+
+[[bench]]
+name = "benchmarks"
+harness = false
+path = "benches/benchmarks.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
